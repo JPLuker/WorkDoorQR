@@ -9,25 +9,29 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src https://api64.ipify.org; base-uri 'none'; form-action 'none'">
 <title>Don’t scan random QR codes | A Christmas PSA</title>
 <style>
+
 :root{color-scheme:dark;--green:#122920;--paper:#fff8e5;--ink:#182c23;--red:#951f36;--gold:#e5bd75}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#284a36,var(--green) 68%);color:var(--ink);font:1rem/1.5 system-ui,sans-serif;min-height:100svh}
-main{width:min(100% - 2rem,35rem);margin-inline:auto;padding:clamp(1.5rem,6vw,4rem) 0;text-align:center}
-.snow{color:var(--gold);font-size:1.35rem;letter-spacing:.5em;margin:0 0 1rem;padding-left:.5em}
-article{background:var(--paper);border-radius:1rem;overflow:hidden;box-shadow:0 1rem 3rem #0005}
-.ribbon{height:.62rem;background:repeating-linear-gradient(132deg,var(--red) 0 13px,var(--paper) 13px 26px,#28553c 26px 39px,var(--paper) 39px 52px)}
-.body{padding:clamp(1rem,5vw,2.4rem)}
-.kicker{color:var(--red);font-weight:800;text-transform:uppercase;font-size:.72rem;letter-spacing:.13em;margin:0}
-h1,h2,.greeting{font-family:Georgia,serif}h1{font-size:clamp(2.05rem,7vw,3.55rem);line-height:1.03;letter-spacing:-.035em;margin:.6rem 0 .8rem}
-.intro{margin:0 auto 1.35rem;max-width:32ch}
-.panel{text-align:left;background:#e9efdf;border:1px solid #b9c8b1;border-radius:.65rem;padding:1rem;color:#1a3326}
-h2{margin:0 0 .35rem;font-size:1.27rem}p{margin:.5rem 0}.notice{font-size:.88rem}
-a{color:inherit;text-underline-offset:.18em}button{background:#204b36;color:white;font:inherit;font-weight:750;border:0;border-radius:.4rem;min-height:44px;padding:.55rem .9rem;margin-top:.4rem;cursor:pointer}button:disabled{opacity:.65;cursor:wait}button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-#status{margin:.55rem 0 0;overflow-wrap:anywhere}#result{margin:.65rem 0 0;display:block;overflow-wrap:anywhere}#result[hidden]{display:none}
-.tip{margin:1.3rem .1rem 0;text-align:left;font-size:.95rem}
-.greeting{color:#fff3d6;font-size:clamp(1.75rem,6vw,2.5rem);margin:1.25rem 0 0}
+body{margin:0;background:radial-gradient(ellipse at top,#284a36,var(--green) 68%);color:var(--ink);font:1rem/1.4 system-ui,sans-serif;min-height:100svh}
+main{width:min(calc(100% - 1.5rem),34rem);margin:auto;padding:clamp(.7rem,4vw,2.75rem) 0;text-align:center}
+.snow{color:var(--gold);font-size:1.26rem;letter-spacing:.55em;margin:0 0 .55rem;padding-left:.55em}
+article{background:var(--paper);border-radius:.9rem;overflow:hidden;box-shadow:0 1rem 3rem #0005}
+.ribbon{height:.57rem;background:repeating-linear-gradient(132deg,var(--red) 0 13px,var(--paper) 13px 26px,#28553c 26px 39px,var(--paper) 39px 52px)}
+h1,.greeting{font-family:Georgia,serif}h1{font-size:clamp(2.1rem,8.5vw,3.4rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 .85rem;text-wrap:balance}
+.body{padding:clamp(.85rem,4vw,2rem)}
+dl{text-align:left;background:#e9efdf;border:1px solid #b9c8b1;border-radius:.6rem;padding:.05rem .75rem;margin:0}
+dl div{display:grid;grid-template-columns:minmax(5.8rem,36%) minmax(0,1fr);gap:.25rem .45rem;padding:.42rem 0;align-items:baseline}
+dl div+div{border-top:1px solid #b9c8b1}
+dt{color:#294638;font-size:.83rem;font-weight:700}
+dd{margin:0;font-weight:650;font-size:.94rem;overflow-wrap:anywhere}
+#ip{font-variant-numeric:tabular-nums;color:#8a1d34}
+a{color:inherit;text-underline-offset:.15em}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.greeting{color:#fff3d6;font-size:clamp(1.65rem,6vw,2.35rem);margin:.75rem 0 0}
+.privacy{color:#f3e7cc;font-size:.72rem;margin:.55rem auto 0;max-width:45ch}
+noscript{font-size:.8rem}
 </style>
-<script src="./reveal.js" defer></script>
+<script src="./snapshot.js" defer></script>
 </head>
 <body>
 <main>
@@ -35,23 +39,21 @@ a{color:inherit;text-underline-offset:.18em}button{background:#204b36;color:whit
 <article aria-labelledby="headline">
 <div class="ribbon" aria-hidden="true"></div>
 <div class="body">
-<p class="kicker">A Christmas cybersecurity PSA</p>
 <h1 id="headline">Don’t scan random QR codes</h1>
-<p class="intro">A QR code is just a link you can’t read at a glance. This one led to a safety demo. The next one might not.</p>
-<section class="panel" aria-labelledby="demo">
-<h2 id="demo">What can a website see?</h2>
-<p>A site can see your connection’s public IP address. It might belong to shared Wi-Fi or a VPN, and it doesn’t identify your exact location.</p>
-<p class="notice">If you tap below, <a href="https://www.ipify.org/">ipify</a> returns your public IP. Its service says it doesn’t log visitor information. This page uses no analytics, cookies or visitor logs of its own. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages logs visitor IP addresses for security</a>.</p>
-<button type="button" id="reveal" hidden>Show my public IP</button>
-<noscript><p>With JavaScript off, the address demo is unavailable.</p></noscript>
-<p id="status" role="status"></p>
-<output id="result" hidden></output>
-</section>
-<p class="tip"><strong>Next time:</strong> Preview the link and check the domain. If it asks for a login or payment, open the official app or type the address yourself.</p>
+<dl aria-label="Information available to this site">
+<div><dt>Public IP</dt><dd id="ip" aria-live="polite">Looking up…</dd></div>
+<div><dt>Browser</dt><dd id="browser">Not available</dd></div>
+<div><dt>Device OS</dt><dd id="os">Not available</dd></div>
+<div><dt>Language</dt><dd id="language">Not available</dd></div>
+<div><dt>Time zone</dt><dd id="zone">Not available</dd></div>
+<div><dt>Screen size</dt><dd id="screen">Not available</dd></div>
+</dl>
+<noscript><p>JavaScript is off, so live details cannot be shown.</p></noscript>
 </div>
 <div class="ribbon" aria-hidden="true"></div>
 </article>
 <p class="greeting">Merry Christmas! 🎄</p>
+<p class="privacy">No page tracking. <a href="https://www.ipify.org/">IP lookup by ipify</a>. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub logs IPs for security.</a></p>
 </main>
 </body>
 </html>
