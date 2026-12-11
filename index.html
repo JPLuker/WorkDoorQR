@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#122920">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src https://api64.ipify.org; base-uri 'none'; form-action 'none'">
+<title>Don’t scan random QR codes | A Christmas PSA</title>
+<style>
+:root{color-scheme:dark;--green:#122920;--paper:#fff8e5;--ink:#182c23;--red:#951f36;--gold:#e5bd75}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#284a36,var(--green) 68%);color:var(--ink);font:1rem/1.5 system-ui,sans-serif;min-height:100svh}
+main{width:min(100% - 2rem,35rem);margin-inline:auto;padding:clamp(1.5rem,6vw,4rem) 0;text-align:center}
+.snow{color:var(--gold);font-size:1.35rem;letter-spacing:.5em;margin:0 0 1rem;padding-left:.5em}
+article{background:var(--paper);border-radius:1rem;overflow:hidden;box-shadow:0 1rem 3rem #0005}
+.ribbon{height:.62rem;background:repeating-linear-gradient(132deg,var(--red) 0 13px,var(--paper) 13px 26px,#28553c 26px 39px,var(--paper) 39px 52px)}
+.body{padding:clamp(1rem,5vw,2.4rem)}
+.kicker{color:var(--red);font-weight:800;text-transform:uppercase;font-size:.72rem;letter-spacing:.13em;margin:0}
+h1,h2,.greeting{font-family:Georgia,serif}h1{font-size:clamp(2.05rem,7vw,3.55rem);line-height:1.03;letter-spacing:-.035em;margin:.6rem 0 .8rem}
+.intro{margin:0 auto 1.35rem;max-width:32ch}
+.panel{text-align:left;background:#e9efdf;border:1px solid #b9c8b1;border-radius:.65rem;padding:1rem;color:#1a3326}
+h2{margin:0 0 .35rem;font-size:1.27rem}p{margin:.5rem 0}.notice{font-size:.88rem}
+a{color:inherit;text-underline-offset:.18em}button{background:#204b36;color:white;font:inherit;font-weight:750;border:0;border-radius:.4rem;min-height:44px;padding:.55rem .9rem;margin-top:.4rem;cursor:pointer}button:disabled{opacity:.65;cursor:wait}button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#status{margin:.55rem 0 0;overflow-wrap:anywhere}#result{margin:.65rem 0 0;display:block;overflow-wrap:anywhere}#result[hidden]{display:none}
+.tip{margin:1.3rem .1rem 0;text-align:left;font-size:.95rem}
+.greeting{color:#fff3d6;font-size:clamp(1.75rem,6vw,2.5rem);margin:1.25rem 0 0}
+</style>
+<script src="./reveal.js" defer></script>
+</head>
+<body>
+<main>
+<p class="snow" aria-hidden="true">❄ ✦ ❄</p>
+<article aria-labelledby="headline">
+<div class="ribbon" aria-hidden="true"></div>
+<div class="body">
+<p class="kicker">A Christmas cybersecurity PSA</p>
+<h1 id="headline">Don’t scan random QR codes</h1>
+<p class="intro">A QR code is just a link you can’t read at a glance. This one led to a safety demo. The next one might not.</p>
+<section class="panel" aria-labelledby="demo">
+<h2 id="demo">What can a website see?</h2>
+<p>A site can see your connection’s public IP address. It might belong to shared Wi-Fi or a VPN, and it doesn’t identify your exact location.</p>
+<p class="notice">If you tap below, <a href="https://www.ipify.org/">ipify</a> returns your public IP. Its service says it doesn’t log visitor information. This page uses no analytics, cookies or visitor logs of its own.</p>
+<button type="button" id="reveal" hidden>Show my public IP</button>
+<noscript><p>With JavaScript off, the address demo is unavailable.</p></noscript>
+<p id="status" role="status"></p>
+<output id="result" hidden></output>
+</section>
+<p class="tip"><strong>Next time:</strong> Preview the link and check the domain. If it asks for a login or payment, open the official app or type the address yourself.</p>
+</div>
+<div class="ribbon" aria-hidden="true"></div>
+</article>
+<p class="greeting">Merry Christmas! 🎄</p>
+</main>
+</body>
+</html>
